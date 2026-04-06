@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Richard G.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Richard G.">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Apply saved theme before paint to avoid flash -->
+    <script>
+      (function () {
+        const t = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 left-0 w-full z-50">
+      <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+        <nav aria-label="Primary">
+          <ul class="flex space-x-8">
+            <li><a href="#home"     class="t2 font-mono hover:t1">Home</a></li>
+            <li><a href="#about"    class="t2 font-mono hover:t1">About</a></li>
+            <li><a href="#projects" class="t2 font-mono hover:t1">Projects</a></li>
+            <li><a href="#contact"  class="t2 font-mono hover:t1">Contact</a></li>
+          </ul>
+        </nav>
+        <button id="theme-toggle" aria-label="Toggle theme">light</button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-4xl mx-auto px-6 py-12">
+
+        <section id="home" class="mt-16">
+          <p class="text-4xl sm:text-7xl t1 font-mono">Richard Gajda</p>
+          <p class="t2 font-mono mt-2">I make stuff</p>
+          <p class="mt-8 text-xl t1 font-mono">Computer science student @ UdeM</p>
+          <p class="t2 font-mono">I use this site as a way to present myself.</p>
+        </section>
+
+        <section id="about" class="mt-16">
+          <p class="text-2xl sm:text-4xl t1 font-mono">About Me</p>
+          <div class="t2 font-mono mt-4 space-y-4">
+            <p>
+              I am currently studying Computer Science at the University of Montreal (UdeM).
+              My work spans full stack development, and I am actively transitioning into
+              machine learning and AI.
+            </p>
+            <p>Alongside my studies, I balance part-time work and a variety of personal interests, including:</p>
+            <ul class="list-disc list-inside ml-4 space-y-1">
+              <li>Building full stack applications and exploring backend systems.</li>
+              <li>Working primarily in Linux environments and experimenting with tools like Vim.</li>
+              <li>Using tools such as LaTeX, Markdown, and Obsidian for writing and organization.</li>
+              <li>Engaging in mathematical problem-solving.</li>
+              <li>Maintaining physical training as a consistent routine.</li>
+            </ul>
+            <p>
+              I tend to rotate between systems-level tools, abstract concepts, and
+              practical projects, treating problem-solving as a process of exploration
+              rather than a fixed workflow.
+            </p>
+          </div>
+        </section>
+
+        <section id="projects" class="mt-16">
+          <p class="text-2xl sm:text-4xl t1 font-mono mb-4">Projects</p>
+          <div class="t2 font-mono space-y-2">
+            <p>This section is under construction.</p>
+            <p>I'm actively working on projects and will be adding them here soon.</p>
+            <p class="t3 text-sm">Check back later. Cool stuff is in the works :)</p>
+          </div>
+        </section>
+
+        <section id="contact" class="mt-16 mb-24">
+          <p class="text-2xl sm:text-4xl t1 font-mono mb-4">Contact</p>
+          <div class="t2 font-mono flex flex-wrap gap-x-4 gap-y-2 items-center">
+            <span>Montréal, Canada</span>
+            <span class="t3">|</span>
+            <a href="mailto:richardgajda11@gmail.com" class="link">richardgajda11@gmail.com</a>
+            <span class="t3">|</span>
+            <a href="https://richardgajda.com" class="link">richardgajda.com</a>
+            <span class="t3">|</span>
+            <a href="https://github.com/RichardG-PU" class="link"
+               target="_blank" rel="noopener noreferrer">github.com/RichardG-PU</a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="w-full p-4">
+      <div class="max-w-4xl mx-auto flex justify-end font-mono text-sm">
+        <p>&copy; <span id="year"></span> Richard Gajda. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Header scroll bar
+      const header = document.querySelector("header");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 8);
+      }, { passive: true });
+
+      // Theme toggle
+      const toggle = document.getElementById("theme-toggle");
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", theme);
+      }
+
+      // Init button label from current theme
+      applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+      toggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    </script>
+  </body>
+</html>
